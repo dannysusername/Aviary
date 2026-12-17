@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/loginstyle.css}">
+    <link rel="icon" type="image/svg+xml" href="/images/aviary-icon-square.svg">
+    <title>Choose a new password</title>
+</head>
+<body>
+    <!-- specs/002-forgot-password -->
+    <img class="login-logo" th:src="@{/images/aviary-icon.svg}" alt="Aviary">
+    <h1 class="login-title">Choose a new password</h1>
+    <div class="login-form">
+        <div th:if="${state == 'INVALID'}"><p>This link doesn't work. It may be cut off. <a th:href="@{/forgot}">Ask for a new link</a>.</p></div>
+        <div th:if="${state == 'USED'}"><p>This link was already used. <a th:href="@{/forgot}">Ask for a new link</a> if you need one.</p></div>
+        <div th:if="${state == 'EXPIRED'}"><p>This link is more than 30 minutes old. <a th:href="@{/forgot}">Ask for a new link</a>.</p></div>
+        <form th:if="${state == 'OK' or state == 'BAD_PASSWORD'}" method="post" th:action="@{/reset}">
+            <input type="hidden" name="token" th:value="${token}">
+            <input class="password-input-box" type="password" name="password" placeholder="New password" autocomplete="new-password" required minlength="8" maxlength="72">
+            <div th:if="${state == 'BAD_PASSWORD'}" style="color: red;">Password must be 8-72 characters.</div>
+            <button class="plain-button" type="submit">Save new password</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -39,7 +39,7 @@ public class GuestService {
 
     // Child tables first, so no foreign key is left pointing at a deleted row.
     private static final List<String> CHILD_ENTITIES = List.of(
-            "FlightSuggestion", "ImportProposal", "StatusSheetImportRecord", "StatusSheetItem",
+            "PasswordResetToken", "FlightSuggestion", "ImportProposal", "StatusSheetImportRecord", "StatusSheetItem",
             "FlightLog", "Subscription", "AlertRecipient", "AlertPreference", "DescriptionOption");
 
     private final UserRepository userRepository;

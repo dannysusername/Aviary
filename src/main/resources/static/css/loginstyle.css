@@ -336,3 +336,8 @@ form > p a:hover {
 .guest-button { padding: .7rem 1.4rem; border-radius: 8px; border: 1px solid #2f6fdd; background: #fff; color: #2f6fdd; font-size: 1rem; cursor: pointer; }
 .guest-button:hover { background: #2f6fdd; color: #fff; }
 .guest-note { font-size: .85rem; color: #555; max-width: 22rem; text-align: center; margin: 0; }
+
+/* Forgot password pages (specs/002-forgot-password) */
+.plain-button { width: 100%; height: 46px; border: none; border-radius: 8px; background: var(--primary); color: #fff; font-size: 15px; cursor: pointer; margin-top: .75rem; }
+.plain-button:hover { background: var(--primary-dark); }
+.form-note { font-size: .9rem; color: #444; margin: .6rem 0; }

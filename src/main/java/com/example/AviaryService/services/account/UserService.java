@@ -37,26 +37,32 @@ public class UserService {
 
     @Transactional
     public String registerUser(String username, String password, Model model) {
-        return registerUser(username, password, model, null);
+        return registerUser(username, password, null, model, null);
     }
 
     // With a signed-in guest, the guest account itself becomes the new
     // account (name and password changed, guest flag cleared), so the
     // aircraft and logs they made stay. specs/001-guest-sandbox.
     @Transactional
-    public String registerUser(String username, String password, Model model, User guest) {
+    public String registerUser(String username, String password, String recoveryEmail, Model model, User guest) {
         username = username == null ? "" : username.trim();
+        String email = recoveryEmail == null ? "" : recoveryEmail.trim();
         String error = checkNewAccount(username, password);
+        if (error == null && !email.isEmpty() && !PasswordResetService.isValidEmail(email)) {
+            error = "That recovery email doesn't look right. Leave it empty to skip it.";
+        }
         if (error != null) {
             model.addAttribute("error", error);
             model.addAttribute("guestSignup", guest != null);
             return "register";
         }
         if (guest != null && guest.isGuest()) {
+            guest.setRecoveryEmail(email.isEmpty() ? null : email);
             guestService.convert(guest, username, password);
             return "converted";
         }
         User user = new User(username, passwordEncoder.encode(password));
+        user.setRecoveryEmail(email.isEmpty() ? null : email);
         userRepository.save(user);
         // Every account starts with one empty aircraft, so the first-run
         // dashboard looks the same as before fleets existed.

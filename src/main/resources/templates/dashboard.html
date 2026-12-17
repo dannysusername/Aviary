@@ -148,6 +148,10 @@
             <a th:href="@{/account/connections}" class="logout-btn no-print" id="connections-link"
                title="Import with AI" aria-label="Import with AI"><i class="fa-solid fa-robot"></i><span class="connections-link-text">Import with AI</span></a>
 
+            <!-- specs/002-forgot-password: where a pilot adds the reset address. -->
+            <a th:href="@{/account/recovery-email}" th:unless="${isGuest}" class="logout-btn no-print" id="recovery-email-link"
+               title="Recovery email" aria-label="Recovery email"><i class="fa-solid fa-key"></i></a>
+
             <form method="post" th:action="@{/logout}" class="no-print">
                 <button type="submit" class="logout-btn">Logout</button>
             </form>

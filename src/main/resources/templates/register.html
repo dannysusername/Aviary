@@ -26,6 +26,7 @@
                     <i class="fa-solid fa-eye-slash" id="eye-icon"></i>
                 </span>
             </div>
+            <input id="recoveryEmail" class="username-input-box" type="email" name="recoveryEmail" placeholder="Recovery email (optional)" autocomplete="email" maxlength="254" title="Only used to send a link if you forget your password">
         </div>
         <div th:if="${error}" th:text="${error}" style="color: red;"></div>
         <button class="register-button" type="submit"></button>
