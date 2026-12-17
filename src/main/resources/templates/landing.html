@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviary: maintenance tracking for aircraft owners</title>
+    <meta name="description" content="Aviary keeps your aircraft's inspections, hours and log book in one place, and tells you what's coming due.">
+    <link rel="icon" type="image/svg+xml" href="/images/aviary-icon-square.svg">
+    <link rel="stylesheet" th:href="@{/css/landingstyle.css}">
+</head>
+<body>
+    <!-- specs/003-public-landing. Works without JavaScript and at 375px. -->
+    <header class="landing-header">
+        <img th:src="@{/images/aviary-icon.svg}" alt="" class="landing-logo">
+        <span class="landing-brand">Aviary</span>
+        <a class="landing-login" th:href="@{/login}">Log in</a>
+    </header>
+    <main class="landing-main">
+        <h1>Know what's due on your aircraft before it grounds you.</h1>
+        <p class="landing-lead">Aviary tracks inspections, airworthiness items, hours and your log book for every plane you own or maintain, and shows what's coming due by hours or by date.</p>
+        <div class="landing-actions">
+            <form method="post" th:action="@{/guest/start}">
+                <button type="submit" class="landing-primary">Try it without an account</button>
+            </form>
+            <a class="landing-secondary" th:href="@{/register}">Create a free account</a>
+        </div>
+        <p class="landing-small">The trial opens a sample Cirrus SR22 with real-looking data. Nothing to fill in.</p>
+        <p class="landing-small" th:if="${aircraftTracked}">Tracking <span th:text="${aircraftTracked}">0</span> aircraft today.</p>
+        <ul class="landing-features">
+            <li><strong>Status sheet:</strong> every inspection and item, with time left by hours, months or both.</li>
+            <li><strong>Hours:</strong> update Hobbs and time in service once; every due item moves with them.</li>
+            <li><strong>Log book:</strong> add flights by hand or import a Garmin CSV.</li>
+            <li><strong>Fleets:</strong> switch between up to 25 aircraft from one login.</li>
+            <li><strong>Alerts and PDF:</strong> email reminders before items come due, and a printable status report.</li>
+        </ul>
+    </main>
+    <footer class="landing-footer">
+        <a th:href="@{/login}">Log in</a> · <a th:href="@{/register}">Register</a>
+    </footer>
+</body>
+</html>

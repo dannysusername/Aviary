@@ -13,6 +13,8 @@
 </head>
 <body>
     <h1 class="register-title">Register</h1>
+    <!-- A signed-in guest keeps their sandbox when they register (specs/001-guest-sandbox). -->
+    <p class="guest-save-note" th:if="${guestSignup} or ${param.fromGuest}">Create a free account to keep everything you set up in the sandbox. That part of Aviary needs an account.</p>
     <form class="register-form" method="post" th:action="@{/register}">
         <div class="username-password">
             <label class="username-label"></label>
@@ -24,6 +26,7 @@
                     <i class="fa-solid fa-eye-slash" id="eye-icon"></i>
                 </span>
             </div>
+            <input id="recoveryEmail" class="username-input-box" type="email" name="recoveryEmail" placeholder="Recovery email (optional)" autocomplete="email" maxlength="254" title="Only used to send a link if you forget your password">
         </div>
         <div th:if="${error}" th:text="${error}" style="color: red;"></div>
         <button class="register-button" type="submit"></button>

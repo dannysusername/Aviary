@@ -25,32 +25,44 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AircraftRepository aircraftRepository;
+    private final GuestService guestService;
 
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder,
-            AircraftRepository aircraftRepository) {
+            AircraftRepository aircraftRepository, GuestService guestService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.aircraftRepository = aircraftRepository;
+        this.guestService = guestService;
     }
 
     @Transactional
     public String registerUser(String username, String password, Model model) {
-        // Same rules as the register.html inputs; checked here too because the
-        // form can be bypassed. BCrypt ignores anything past 72 bytes.
+        return registerUser(username, password, null, model, null);
+    }
+
+    // With a signed-in guest, the guest account itself becomes the new
+    // account (name and password changed, guest flag cleared), so the
+    // aircraft and logs they made stay. specs/001-guest-sandbox.
+    @Transactional
+    public String registerUser(String username, String password, String recoveryEmail, Model model, User guest) {
         username = username == null ? "" : username.trim();
-        if (!username.matches("[A-Za-z0-9._-]{3,50}")) {
-            model.addAttribute("error", "Username must be 3-50 characters: letters, numbers, dot, underscore or dash.");
+        String email = recoveryEmail == null ? "" : recoveryEmail.trim();
+        String error = checkNewAccount(username, password);
+        if (error == null && !email.isEmpty() && !PasswordResetService.isValidEmail(email)) {
+            error = "That recovery email doesn't look right. Leave it empty to skip it.";
+        }
+        if (error != null) {
+            model.addAttribute("error", error);
+            model.addAttribute("guestSignup", guest != null);
             return "register";
         }
-        if (password == null || password.length() < 8 || password.length() > 72) {
-            model.addAttribute("error", "Password must be 8-72 characters.");
-            return "register";
-        }
-        if (userRepository.findByUsername(username) != null) { //If username exists
-            model.addAttribute("error", "Username already exists");
-            return "register";
+        if (guest != null && guest.isGuest()) {
+            guest.setRecoveryEmail(email.isEmpty() ? null : email);
+            guestService.convert(guest, username, password);
+            return "converted";
         }
         User user = new User(username, passwordEncoder.encode(password));
+        user.setRecoveryEmail(email.isEmpty() ? null : email);
         userRepository.save(user);
         // Every account starts with one empty aircraft, so the first-run
         // dashboard looks the same as before fleets existed.
@@ -58,6 +70,24 @@ public class UserService {
         user.setLastViewedAircraft(first);
         userRepository.save(user);
         return "redirect:/login";
+    }
+
+    // Same rules as the register.html inputs; checked here too because the
+    // form can be bypassed. BCrypt ignores anything past 72 bytes.
+    private String checkNewAccount(String username, String password) {
+        if (!username.matches("[A-Za-z0-9._-]{3,50}")) {
+            return "Username must be 3-50 characters: letters, numbers, dot, underscore or dash.";
+        }
+        if (username.toLowerCase().startsWith("guest-")) {
+            return "Usernames starting with guest- are kept for guests. Please pick another.";
+        }
+        if (password == null || password.length() < 8 || password.length() > 72) {
+            return "Password must be 8-72 characters.";
+        }
+        if (userRepository.findByUsername(username) != null) {
+            return "Username already exists";
+        }
+        return null;
     }
 
     // Info card fields go on the aircraft the dashboard is showing; the
@@ -81,6 +111,12 @@ public class UserService {
         // Stored encrypted (AeroApiKeyConverter), which roughly doubles the
         // length, so the plain key has a tighter limit than the column.
         Validation.maxLength("AeroAPI key", data.get("aeroApiKey"), 100);
+        // A guest account is thrown away after 7 days, so it never holds a
+        // paid key (specs/001-guest-sandbox).
+        String newApiKey = data.get("aeroApiKey");
+        if (user.isGuest() && newApiKey != null && !newApiKey.isBlank()) {
+            throw new IllegalArgumentException("Create a free account to add an AeroAPI key.");
+        }
 
         if (data.containsKey("tailNumber")) {
             String tailNumber = data.get("tailNumber");

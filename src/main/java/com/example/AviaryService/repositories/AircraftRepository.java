@@ -15,6 +15,11 @@ public interface AircraftRepository extends JpaRepository<Aircraft, Long> {
     List<Aircraft> findByUserOrderByIdAsc(User user);
     Optional<Aircraft> findFirstByUserOrderByIdAsc(User user);
     long countByUser(User user);
+
+    // Public stats: aircraft of real accounts, guest sandboxes left out.
+    @org.springframework.data.jpa.repository.Query(
+        "select count(a) from Aircraft a where a.user.guest is null or a.user.guest = false")
+    long countOwnedByAccounts();
     boolean existsByUserAndTailNumberKey(User user, String tailNumberKey);
     Optional<Aircraft> findByUserAndTailNumberKey(User user, String tailNumberKey);
     boolean existsByUserAndTailNumberKeyAndIdNot(User user, String tailNumberKey, Long id);

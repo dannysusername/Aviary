@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/loginstyle.css}">
+    <link rel="icon" type="image/svg+xml" href="/images/aviary-icon-square.svg">
+    <title>Forgot password</title>
+</head>
+<body>
+    <!-- specs/002-forgot-password -->
+    <img class="login-logo" th:src="@{/images/aviary-icon.svg}" alt="Aviary">
+    <h1 class="login-title">Forgot password</h1>
+    <form class="login-form" method="post" th:action="@{/forgot}">
+        <p>Enter your username or your recovery email. If the account has a recovery email, we'll send a link to choose a new password. It works for 30 minutes.</p>
+        <input class="username-input-box" type="text" name="account" placeholder="Username or email" autocomplete="username" required maxlength="254">
+        <div th:if="${sent}" class="form-note" role="status">If that account exists and has a recovery email, a link is on its way. Check your inbox and spam folder.</div>
+        <div th:if="${limited}" style="color: red;">Too many requests from this network. Try again in an hour.</div>
+        <button class="plain-button" type="submit">Send reset link</button>
+        <p class="form-note">No recovery email on your account? Aviary only knows your username, so the link can't reach you. Contact the Aviary team with your username and we'll help you back in. Once you're in, add a recovery email under your account so this works next time.</p>
+        <p><a th:href="@{/login}">Back to login</a></p>
+    </form>
+</body>
+</html>
