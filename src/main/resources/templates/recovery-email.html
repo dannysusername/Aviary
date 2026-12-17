@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/loginstyle.css}">
+    <link rel="icon" type="image/svg+xml" href="/images/aviary-icon-square.svg">
+    <title>Recovery email</title>
+</head>
+<body>
+    <!-- specs/002-forgot-password -->
+    <img class="login-logo" th:src="@{/images/aviary-icon.svg}" alt="Aviary">
+    <h1 class="login-title">Recovery email</h1>
+    <form class="login-form" method="post" th:action="@{/account/recovery-email}">
+        <p>Aviary uses this address only to send a link if you forget your password.</p>
+        <input class="username-input-box" type="email" name="email" th:value="${email}" placeholder="you@example.com" autocomplete="email" maxlength="254">
+        <div th:if="${saved}" class="form-note" role="status">Saved.</div>
+        <div th:if="${error}" style="color: red;">That doesn't look like an email address.</div>
+        <button class="plain-button" type="submit">Save</button>
+        <p><a th:href="@{/dashboard}">Back to the dashboard</a></p>
+    </form>
+</body>
+</html>

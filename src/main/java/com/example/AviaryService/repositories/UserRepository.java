@@ -12,6 +12,9 @@ import com.example.AviaryService.entity.User;
 public interface UserRepository extends JpaRepository<User, Long>{
     User findByUsername(String username);
 
+    // Forgot password (specs/002-forgot-password).
+    List<User> findByRecoveryEmailIgnoreCase(String recoveryEmail);
+
     // Public stats (services/stats/PublicStatsService): accounts created after
     // a moment. Accounts with no createdAt (made before it was recorded) never match.
     // Guest sandboxes (specs/001-guest-sandbox) are left out of every public count.

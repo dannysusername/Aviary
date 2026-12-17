@@ -136,11 +136,12 @@ public class UserController {
     // A signed-in guest keeps everything: their account is renamed in place
     // and the session moves to the new name (specs/001-guest-sandbox).
     @PostMapping("/register")
-    public String registerUser(@RequestParam String username, @RequestParam String password, Model model,
+    public String registerUser(@RequestParam String username, @RequestParam String password,
+            @RequestParam(required = false) String recoveryEmail, Model model,
             Authentication authentication, jakarta.servlet.http.HttpServletRequest request,
             jakarta.servlet.http.HttpServletResponse response) {
         User guest = currentGuest(authentication);
-        String view = userService.registerUser(username, password, model, guest);
+        String view = userService.registerUser(username, password, recoveryEmail, model, guest);
         if ("converted".equals(view)) {
             guestController.signIn(username.trim(), request, response);
             return "redirect:/dashboard?accountCreated";

@@ -25,7 +25,8 @@ public class GuestGuardInterceptor implements HandlerInterceptor {
     public static final long GUEST_CSV_MAX_BYTES = 5L * 1024 * 1024;
 
     private static final List<String> BLOCKED_PREFIXES = List.of(
-            "/subscription", "/aeroapi", "/alerts", "/account/connections", "/oauth2/consent");
+            "/subscription", "/aeroapi", "/alerts", "/account/connections", "/account/recovery-email",
+            "/oauth2/consent");
     private static final List<String> BLOCKED_EXACT = List.of("/pdf/email", "/send-now");
     // Token links clicked from an email; no session, so never a guest.
     private static final List<String> PUBLIC_ALERT_LINKS = List.of(
