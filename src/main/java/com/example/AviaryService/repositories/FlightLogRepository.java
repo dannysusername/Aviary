@@ -22,6 +22,11 @@ public interface FlightLogRepository extends JpaRepository<FlightLog, Long> {
     // total. Null when no row qualifies.
     @Query("select sum(f.timeInServiceIn - f.timeInServiceOut) from FlightLog f "
          + "where f.timeInServiceIn is not null and f.timeInServiceOut is not null "
-         + "and f.timeInServiceIn > f.timeInServiceOut")
+         + "and f.timeInServiceIn > f.timeInServiceOut "
+         + "and (f.user.guest is null or f.user.guest = false)")
     Double sumHoursFlown();
+
+    // Public stats: flights of real accounts, guest sandboxes left out.
+    @Query("select count(f) from FlightLog f where f.user.guest is null or f.user.guest = false")
+    long countOwnedByAccounts();
 }

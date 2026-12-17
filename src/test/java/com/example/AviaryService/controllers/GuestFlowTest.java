@@ -163,6 +163,21 @@ class GuestFlowTest {
     }
 
     @Test
+    void guestsStayOutOfPublicStats() throws Exception {
+        long users = userRepository.countAccounts();
+        long planes = aircraftRepository.countOwnedByAccounts();
+        long flights = flightLogRepository.countOwnedByAccounts();
+        Double hours = flightLogRepository.sumHoursFlown();
+        long week = userRepository.countByCreatedAtAfter(Instant.now().minusSeconds(3600));
+        startGuest();
+        assertEquals(users, userRepository.countAccounts());
+        assertEquals(planes, aircraftRepository.countOwnedByAccounts());
+        assertEquals(flights, flightLogRepository.countOwnedByAccounts());
+        assertEquals(hours, flightLogRepository.sumHoursFlown());
+        assertEquals(week, userRepository.countByCreatedAtAfter(Instant.now().minusSeconds(3600)));
+    }
+
+    @Test
     void guestStartIsRateLimitedPerAddress() throws Exception {
         for (int i = 0; i < 5; i++) {
             mvc.perform(post("/guest/start").with(csrf()).with(req -> { req.setRemoteAddr("10.250.250.250"); return req; }))
