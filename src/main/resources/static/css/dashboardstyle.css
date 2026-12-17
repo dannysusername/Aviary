@@ -2878,3 +2878,7 @@ textarea::placeholder { display: none; }
 @media (min-width: 1200px) {
   .time-left .tl-pills { flex-wrap: nowrap; }
 }
+
+/* Guest sandbox banner (specs/001-guest-sandbox) */
+.guest-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000; background: #fff7d6; color: #4a3b00; border-top: 1px solid #e6d58a; padding: .55rem 1rem; text-align: center; font-size: .95rem; }
+.guest-banner a { color: #2f6fdd; font-weight: 600; }

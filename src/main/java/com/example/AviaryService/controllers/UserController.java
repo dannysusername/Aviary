@@ -88,6 +88,8 @@ public class UserController {
     // Spec 011: Time Left pills use the same "due soon" window as alert emails.
     @org.springframework.beans.factory.annotation.Autowired
     private com.example.AviaryService.repositories.AlertPreferenceRepository alertPreferenceRepository;
+    @org.springframework.beans.factory.annotation.Autowired
+    private GuestController guestController;
 
     public UserController(UserRepository userRepository, StatusSheetItemRepository statusSheetItemRepository,
             PasswordEncoder passwordEncoder, DescriptionOptionRepository descriptionOptionRepository,
@@ -125,13 +127,33 @@ public class UserController {
     }
 
     @GetMapping("/register")
-    public String showRegisterForm() {
+    public String showRegisterForm(Authentication authentication, Model model) {
+        User guest = currentGuest(authentication);
+        model.addAttribute("guestSignup", guest != null);
         return "register";
     }
 
+    // A signed-in guest keeps everything: their account is renamed in place
+    // and the session moves to the new name (specs/001-guest-sandbox).
     @PostMapping("/register")
-    public String registerUser(@RequestParam String username, @RequestParam String password, Model model) {
-       return userService.registerUser(username, password, model);
+    public String registerUser(@RequestParam String username, @RequestParam String password, Model model,
+            Authentication authentication, jakarta.servlet.http.HttpServletRequest request,
+            jakarta.servlet.http.HttpServletResponse response) {
+        User guest = currentGuest(authentication);
+        String view = userService.registerUser(username, password, model, guest);
+        if ("converted".equals(view)) {
+            guestController.signIn(username.trim(), request, response);
+            return "redirect:/dashboard?accountCreated";
+        }
+        return view;
+    }
+
+    private User currentGuest(Authentication authentication) {
+        if (authentication == null || authentication instanceof org.springframework.security.authentication.AnonymousAuthenticationToken) {
+            return null;
+        }
+        User user = userRepository.findByUsername(authentication.getName());
+        return user != null && user.isGuest() ? user : null;
     }
 
     @GetMapping("/login")

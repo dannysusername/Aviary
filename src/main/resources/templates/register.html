@@ -13,6 +13,8 @@
 </head>
 <body>
     <h1 class="register-title">Register</h1>
+    <!-- A signed-in guest keeps their sandbox when they register (specs/001-guest-sandbox). -->
+    <p class="guest-save-note" th:if="${guestSignup} or ${param.fromGuest}">Create a free account to keep everything you set up in the sandbox. That part of Aviary needs an account.</p>
     <form class="register-form" method="post" th:action="@{/register}">
         <div class="username-password">
             <label class="username-label"></label>
