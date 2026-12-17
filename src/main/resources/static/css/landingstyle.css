@@ -1,0 +1,20 @@
+/* Public landing page (specs/003-public-landing) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #f6f8fb; line-height: 1.5; }
+.landing-header { display: flex; align-items: center; gap: .6rem; padding: 1rem 1.25rem; max-width: 960px; margin: 0 auto; }
+.landing-logo { width: 36px; height: 36px; }
+.landing-brand { font-weight: 700; font-size: 1.2rem; }
+.landing-login { margin-left: auto; color: #2f6fdd; text-decoration: none; font-weight: 600; }
+.landing-main { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.landing-main h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.2; margin: .5rem 0 1rem; }
+.landing-lead { font-size: 1.1rem; color: #3a4556; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .5rem; align-items: center; }
+.landing-actions form { margin: 0; }
+.landing-primary { background: #2f6fdd; color: #fff; border: none; border-radius: 8px; padding: .85rem 1.4rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.landing-primary:hover { background: #2559b5; }
+.landing-secondary { color: #2f6fdd; border: 1.5px solid #2f6fdd; border-radius: 8px; padding: .75rem 1.2rem; text-decoration: none; font-weight: 600; }
+.landing-small { font-size: .9rem; color: #5a6575; margin: .3rem 0; }
+.landing-features { margin: 2rem 0 0; padding-left: 1.1rem; }
+.landing-features li { margin: .55rem 0; }
+.landing-footer { text-align: center; padding: 1.5rem; color: #5a6575; }
+.landing-footer a { color: #2f6fdd; }
