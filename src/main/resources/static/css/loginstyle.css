@@ -330,3 +330,9 @@ form > p a:hover {
     border-radius: 12px;
   }
 }
+
+/* Guest sandbox entry (specs/001-guest-sandbox) */
+.guest-form { display: flex; flex-direction: column; align-items: center; margin-top: 1.25rem; gap: .4rem; }
+.guest-button { padding: .7rem 1.4rem; border-radius: 8px; border: 1px solid #2f6fdd; background: #fff; color: #2f6fdd; font-size: 1rem; cursor: pointer; }
+.guest-button:hover { background: #2f6fdd; color: #fff; }
+.guest-note { font-size: .85rem; color: #555; max-width: 22rem; text-align: center; margin: 0; }

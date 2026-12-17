@@ -43,5 +43,12 @@
         </button>
         <p>Need an account? <a href="/register">Register here</a></p>
     </form>
+    <!-- Guest sandbox (specs/001-guest-sandbox): a real dashboard with a
+         sample SR22, no signup. Kept for 7 days unless they register. -->
+    <form class="guest-form" method="post" th:action="@{/guest/start}">
+        <button class="guest-button" type="submit">Try Aviary without an account</button>
+        <p class="guest-note">Explore a sample Cirrus SR22. Nothing to fill in. Save it to a free account any time.</p>
+        <div th:if="${param.guestLimit}" style="color: red;">Too many guest sandboxes from this network. Try again in an hour.</div>
+    </form>
 </body>
 </html>

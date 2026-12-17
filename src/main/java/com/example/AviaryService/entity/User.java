@@ -54,6 +54,18 @@ public class User {
     // When the account was created. Set once on first save, never changed.
     // Null for accounts made before this was recorded (2026-11): those aren't
     // given guessed dates. Feeds the public signup feed (specs/004-public-aviary-stats).
+    // Guest sandbox: a real but anonymous account made by "Try Aviary without
+    // an account". Registering converts it in place, so nothing the guest did
+    // is lost. Boxed with a column default so ddl-auto=update can add the
+    // column to an existing users table.
+    @Column(columnDefinition = "boolean default false")
+    @JsonIgnore
+    private Boolean guest = false;
+
+    @Column(name = "guest_expires_at")
+    @JsonIgnore
+    private Instant guestExpiresAt;
+
     @Column(name = "created_at", updatable = false)
     @JsonIgnore
     private Instant createdAt;
@@ -134,4 +146,9 @@ public class User {
     public void setAeroApiKey(String aeroApiKey) {
         this.aeroApiKey = aeroApiKey;
     }
+
+    public boolean isGuest() { return Boolean.TRUE.equals(guest); }
+    public void setGuest(boolean guest) { this.guest = guest; }
+    public Instant getGuestExpiresAt() { return guestExpiresAt; }
+    public void setGuestExpiresAt(Instant guestExpiresAt) { this.guestExpiresAt = guestExpiresAt; }
 }

@@ -24,6 +24,11 @@
     </script>
 </head>
 <body>
+    <!-- Guest sandbox banner (specs/001-guest-sandbox) -->
+    <div class="guest-banner" th:if="${isGuest}" role="status">
+        You're trying Aviary with a sample SR22. Guest sandboxes are kept for 7 days.
+        <a th:href="@{/register}">Create a free account</a> to keep your changes.
+    </div>
     
     <header class="fixed-header">
         <div class="header-left">
