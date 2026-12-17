@@ -2882,3 +2882,11 @@ textarea::placeholder { display: none; }
 /* Guest sandbox banner (specs/001-guest-sandbox) */
 .guest-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000; background: #fff7d6; color: #4a3b00; border-top: 1px solid #e6d58a; padding: .55rem 1rem; text-align: center; font-size: .95rem; }
 .guest-banner a { color: #2f6fdd; font-weight: 600; }
+/* Alert schedule (spec 014): one line per alert email. */
+.alerts-schedule-line { margin-bottom: 6px; }
+.alerts-frequency { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0; }
+.alerts-frequency > label { min-width: 7.5rem; font-weight: 600; }
+.alerts-frequency .alerts-every-hint { flex-basis: 100%; margin-left: 7.5rem; }
+@media (max-width: 600px) {
+  .alerts-frequency .alerts-every-hint { margin-left: 0; }
+}
