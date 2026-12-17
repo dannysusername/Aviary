@@ -28,10 +28,11 @@ class HomeControllerTest {
             .andExpect(redirectedUrl("/dashboard"));
     }
 
+    // specs/003-public-landing: signed-out visitors now get the landing page
+    // (with Log in and Try it without an account) instead of a redirect.
     @Test
-    void signedOutGoesToLogin() throws Exception {
+    void signedOutSeesLandingPage() throws Exception {
         mvc.perform(get("/"))
-            .andExpect(status().is3xxRedirection())
-            .andExpect(redirectedUrlPattern("**/login"));
+            .andExpect(status().isOk());
     }
 }

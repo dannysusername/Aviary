@@ -147,6 +147,8 @@ public class SecurityConfig {
             .requestMatchers(org.springframework.http.HttpMethod.POST, "/guest/start").permitAll()
             // Forgot password (specs/002-forgot-password).
             .requestMatchers("/forgot", "/reset").permitAll()
+            // Public landing page for signed-out visitors (specs/003-public-landing).
+            .requestMatchers(org.springframework.http.HttpMethod.GET, "/").permitAll()
             // OAuth discovery for MCP clients -- public by spec (RFC 9728).
             .requestMatchers("/.well-known/oauth-protected-resource").permitAll()
             // Token-guarded alert links clicked from an email inbox -- the opaque
