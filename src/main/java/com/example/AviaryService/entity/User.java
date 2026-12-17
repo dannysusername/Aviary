@@ -51,9 +51,6 @@ public class User {
     @Column
     private String aeroApiKey;
 
-    // When the account was created. Set once on first save, never changed.
-    // Null for accounts made before this was recorded (2026-11): those aren't
-    // given guessed dates. Feeds the public signup feed (specs/004-public-aviary-stats).
     // Guest sandbox: a real but anonymous account made by "Try Aviary without
     // an account". Registering converts it in place, so nothing the guest did
     // is lost. Boxed with a column default so ddl-auto=update can add the
@@ -66,6 +63,9 @@ public class User {
     @JsonIgnore
     private Instant guestExpiresAt;
 
+    // When the account was created. Set once on first save, never changed.
+    // Null for accounts made before this was recorded (2026-11): those aren't
+    // given guessed dates. Feeds the public signup feed (specs/004-public-aviary-stats).
     @Column(name = "created_at", updatable = false)
     @JsonIgnore
     private Instant createdAt;

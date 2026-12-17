@@ -50,9 +50,9 @@ class PublicStatsServiceTest {
 
     @BeforeEach
     void setUp() {
-        when(users.count()).thenReturn(3L);
-        when(aircraft.count()).thenReturn(4L);
-        when(flights.count()).thenReturn(5L);
+        when(users.countAccounts()).thenReturn(3L);
+        when(aircraft.countOwnedByAccounts()).thenReturn(4L);
+        when(flights.countOwnedByAccounts()).thenReturn(5L);
         when(flights.sumHoursFlown()).thenReturn(12.345);
         when(alerts.count()).thenReturn(2L);
         when(users.findRecentSignupTimes(any(Pageable.class))).thenReturn(List.of());
@@ -72,7 +72,7 @@ class PublicStatsServiceTest {
 
     @Test
     void emptyDatabaseGivesZerosNotNulls() {
-        when(users.count()).thenReturn(0L);
+        when(users.countAccounts()).thenReturn(0L);
         when(flights.sumHoursFlown()).thenReturn(null);
         PublicStatsSnapshot s = service.current();
         assertEquals(0, s.users());
@@ -85,11 +85,11 @@ class PublicStatsServiceTest {
         PublicStatsSnapshot first = service.current();
         clock.now = clock.now.plus(Duration.ofMinutes(14));
         assertSame(first, service.current());
-        verify(users, times(1)).count();
+        verify(users, times(1)).countAccounts();
 
         clock.now = clock.now.plus(Duration.ofMinutes(1));
         PublicStatsSnapshot second = service.current();
-        verify(users, times(2)).count();
+        verify(users, times(2)).countAccounts();
         assertEquals(clock.now, second.generatedAt());
     }
 
@@ -97,13 +97,13 @@ class PublicStatsServiceTest {
     void failedRefreshKeepsServingOldSnapshot() {
         PublicStatsSnapshot first = service.current();
         clock.now = clock.now.plus(Duration.ofMinutes(20));
-        when(users.count()).thenThrow(new RuntimeException("db down"));
+        when(users.countAccounts()).thenThrow(new RuntimeException("db down"));
         assertSame(first, service.current());
     }
 
     @Test
     void failureWithNoSnapshotYetIsUnavailable() {
-        when(users.count()).thenThrow(new RuntimeException("db down"));
+        when(users.countAccounts()).thenThrow(new RuntimeException("db down"));
         assertThrows(PublicStatsUnavailableException.class, service::current);
     }
 

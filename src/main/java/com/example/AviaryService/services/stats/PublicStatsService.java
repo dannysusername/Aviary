@@ -121,9 +121,9 @@ public class PublicStatsService {
                 .toList();
 
         return new PublicStatsSnapshot(
-                userRepository.count(),
-                aircraftRepository.count(),
-                flightLogRepository.count(),
+                userRepository.countAccounts(),
+                aircraftRepository.countOwnedByAccounts(),
+                flightLogRepository.countOwnedByAccounts(),
                 hoursFlown,
                 alertSendLogRepository.count(),
                 userRepository.countByCreatedAtAfter(now.minus(Duration.ofDays(7))),
